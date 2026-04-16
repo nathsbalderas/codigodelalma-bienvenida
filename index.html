@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lo que tu negocio lleva diciéndote — Código del ALMA™</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #ffffff;
+    --bg2: #f7f6f3;
+    --bg3: #efede9;
+    --ink: #1a1a1a;
+    --ink2: #3d3d3d;
+    --ink3: #787878;
+    --gold: #9b7e3a;
+    --gold-bg: #fdf6e3;
+    --gold-border: #e8d5a0;
+    --rust: #8b3a2a;
+    --rust-bg: #fdf0ee;
+    --rust-border: #e8c0b8;
+    --sage: #3a5c40;
+    --sage-bg: #eef5f0;
+    --sage-border: #b8d4c0;
+    --plum: #5a3060;
+    --plum-bg: #f5f0f8;
+    --plum-border: #d0b8dc;
+    --blue-bg: #eef4fb;
+    --blue-border: #b8d0e8;
+    --line: #e8e6e0;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── COVER ── */
+  .cover {
+    background: #1a1810;
+    padding: 5rem 2rem 4rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 60%, rgba(155,126,58,0.2) 0%, transparent 65%);
+  }
+  .cover-tag {
+    display: inline-block;
+    font-size: 0.65rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: #9b7e3a;
+    border: 1px solid rgba(155,126,58,0.35);
+    padding: 0.3rem 1rem;
+    margin-bottom: 2.5rem;
+    position: relative;
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+  }
+  .cover-title {
+    font-family: 'Lora', serif;
+    font-size: clamp(2.2rem, 6vw, 4rem);
+    font-weight: 400;
+    color: #f0e8d8;
+    line-height: 1.15;
+    margin-bottom: 1rem;
+    position: relative;
+  }
+  .cover-title em {
+    font-style: italic;
+    color: #c9a84c;
+  }
+  .cover-sub {
+    font-family: 'Lora', serif;
+    font-style: italic;
+    color: rgba(240,232,216,0.6);
+    font-size: 1rem;
+    max-width: 480px;
+    margin: 0 auto 2.5rem;
+    position: relative;
+    line-height: 1.6;
+  }
+  .cover-from {
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(155,126,58,0.7);
+    position: relative;
+    font-family: 'Inter', sans-serif;
+  }
+
+  /* ── MAIN ── */
+  .main {
+    max-width: 740px;
+    margin: 0 auto;
+    padding: 3rem 2rem 5rem;
+  }
+
+  /* ── WELCOME NOTE ── */
+  .welcome-note {
+    border-left: 3px solid var(--gold-border);
+    padding: 1.5rem 1.8rem;
+    background: var(--gold-bg);
+    margin-bottom: 3rem;
+    border-radius: 0 6px 6px 0;
+  }
+  .welcome-note p {
+    font-family: 'Lora', serif;
+    font-size: 1rem;
+    color: var(--ink2);
+    line-height: 1.7;
+  }
+  .welcome-note p + p { margin-top: 0.8rem; }
+  .welcome-note strong { color: var(--ink); font-weight: 600; }
+  .welcome-sig {
+    margin-top: 1rem;
+    font-family: 'Lora', serif;
+    font-style: italic;
+    font-size: 0.95rem;
+    color: var(--gold);
+  }
+
+  /* ── HOW TO USE ── */
+  .how-to {
+    background: var(--bg2);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 1.2rem 1.5rem;
+    margin-bottom: 3rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+  .how-to-icon { font-size: 1.2rem; flex-shrink: 0; margin-top: 0.1rem; }
+  .how-to-text { font-size: 0.88rem; color: var(--ink3); line-height: 1.55; }
+  .how-to-text strong { color: var(--ink2); }
+
+  /* ── SECTION DIVIDER ── */
+  .section-num {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 3.5rem 0 1.5rem;
+  }
+  .section-num-badge {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: #fff;
+    font-size: 0.72rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-family: 'Inter', sans-serif;
+  }
+  .section-num-title {
+    font-size: 0.68rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--ink3);
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+  }
+
+  /* ── SECTION HEADER ── */
+  .section-h {
+    font-family: 'Lora', serif;
+    font-size: 1.65rem;
+    font-weight: 500;
+    color: var(--ink);
+    line-height: 1.25;
+    margin-bottom: 0.5rem;
+  }
+  .section-h em { font-style: italic; }
+  .section-lead {
+    font-size: 0.92rem;
+    color: var(--ink3);
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+    font-style: italic;
+  }
+
+  /* ── ESPEJO CARDS ── */
+  .espejo-list { display: flex; flex-direction: column; gap: 1px; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; margin-bottom: 2rem; }
+  .espejo {
+    background: var(--bg);
+    padding: 0;
+    display: flex;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .espejo:hover { background: var(--bg2); }
+  .espejo.checked { background: var(--bg2); }
+  .espejo-check-area {
+    padding: 1.1rem 1rem 1.1rem 1.2rem;
+    display: flex;
+    align-items: flex-start;
+    padding-top: 1.15rem;
+    flex-shrink: 0;
+  }
+  .check-box {
+    width: 18px;
+    height: 18px;
+    border: 1.5px solid #c0bdb8;
+    border-radius: 3px;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s;
+    flex-shrink: 0;
+  }
+  .espejo.checked .check-box {
+    background: var(--ink);
+    border-color: var(--ink);
+  }
+  .check-icon { display: none; width: 10px; height: 10px; }
+  .espejo.checked .check-icon { display: block; }
+  .espejo-body { padding: 1.1rem 1.2rem 1.1rem 0; flex: 1; }
+  .espejo-title {
+    font-family: 'Lora', serif;
+    font-weight: 500;
+    font-size: 1rem;
+    color: var(--ink);
+    margin-bottom: 0.3rem;
+    line-height: 1.3;
+  }
+  .espejo-scene {
+    font-size: 0.84rem;
+    color: var(--ink3);
+    line-height: 1.5;
+    margin-bottom: 0.5rem;
+    font-style: italic;
+  }
+  .espejo-reveal {
+    display: none;
+    font-size: 0.82rem;
+    color: var(--ink2);
+    line-height: 1.5;
+    background: var(--gold-bg);
+    border: 1px solid var(--gold-border);
+    border-radius: 4px;
+    padding: 0.7rem 0.9rem;
+    margin-top: 0.7rem;
+  }
+  .espejo.checked .espejo-reveal { display: block; }
+  .espejo-reveal strong { color: var(--gold); }
+  .espejo-border { border-bottom: 1px solid var(--line); }
+
+  /* ── RESULT CALLOUT ── */
+  .result-callout {
+    background: var(--bg3);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 1.2rem 1.5rem;
+    margin: 1rem 0 2rem;
+    font-size: 0.88rem;
+    color: var(--ink3);
+    display: flex;
+    gap: 0.8rem;
+    align-items: flex-start;
+    line-height: 1.55;
+  }
+  #result-text { color: var(--ink2); }
+  #result-text span { color: var(--gold); font-weight: 500; }
+
+  /* ── DIVIDER ── */
+  hr { border: none; border-top: 1px solid var(--line); margin: 1rem 0; }
+
+  /* ── CALCULATOR ── */
+  .calc-block {
+    background: var(--bg2);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 2rem;
+  }
+  .calc-head {
+    background: var(--ink);
+    padding: 1rem 1.5rem;
+    color: #f0e8d8;
+    font-family: 'Lora', serif;
+    font-size: 0.95rem;
+    font-style: italic;
+  }
+  .calc-body { padding: 1.5rem; }
+  .field-group { margin-bottom: 1.4rem; }
+  .field-label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--ink2);
+    margin-bottom: 0.5rem;
+    font-family: 'Inter', sans-serif;
+  }
+  .field-hint {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--ink3);
+    margin-bottom: 0.4rem;
+    font-style: italic;
+  }
+  .field-input {
+    width: 100%;
+    padding: 0.6rem 0.9rem;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    font-size: 0.92rem;
+    font-family: 'Inter', sans-serif;
+    color: var(--ink);
+    background: #fff;
+    transition: border-color 0.15s;
+    -webkit-appearance: none;
+  }
+  .field-input:focus { outline: none; border-color: #9b7e3a; }
+  .field-input::placeholder { color: #c0bdb8; }
+  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .calc-btn {
+    width: 100%;
+    padding: 0.85rem 1rem;
+    background: var(--ink);
+    color: #f0e8d8;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.88rem;
+    font-weight: 500;
+    font-family: 'Inter', sans-serif;
+    cursor: pointer;
+    transition: opacity 0.15s;
+    margin-top: 0.5rem;
+    letter-spacing: 0.02em;
+  }
+  .calc-btn:hover { opacity: 0.88; }
+
+  /* ── RESULT BOX ── */
+  .result-box {
+    display: none;
+    margin-top: 1.5rem;
+    border-top: 1px solid var(--line);
+    padding-top: 1.5rem;
+  }
+  .result-box.visible { display: block; }
+  .result-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem; }
+  .result-metric {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 1rem;
+    text-align: center;
+  }
+  .result-metric-label { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.15em; color: var(--ink3); margin-bottom: 0.4rem; font-family: 'Inter', sans-serif; }
+  .result-metric-val { font-family: 'Lora', serif; font-size: 1.5rem; font-weight: 500; color: var(--ink); line-height: 1.1; }
+  .result-metric-val.highlight { color: var(--gold); }
+  .result-metric-val.gap { color: var(--rust); }
+  .gap-insight {
+    background: var(--rust-bg);
+    border: 1px solid var(--rust-border);
+    border-radius: 6px;
+    padding: 1rem 1.2rem;
+    font-size: 0.88rem;
+    color: var(--ink2);
+    line-height: 1.6;
+  }
+  .gap-insight strong { color: var(--rust); }
+  .alma-insight {
+    margin-top: 1rem;
+    padding: 1rem 1.2rem;
+    background: var(--gold-bg);
+    border: 1px solid var(--gold-border);
+    border-radius: 6px;
+    font-family: 'Lora', serif;
+    font-style: italic;
+    font-size: 0.9rem;
+    color: var(--ink2);
+    line-height: 1.6;
+  }
+  .alma-insight strong { color: var(--gold); font-style: normal; }
+
+  /* ── PREGUNTA BLOCK ── */
+  .pregunta-block {
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 2rem;
+  }
+  .pregunta-head {
+    background: var(--bg3);
+    padding: 0.8rem 1.2rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--ink3);
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+  }
+  .pregunta-body {
+    padding: 1.5rem 1.5rem 1.2rem;
+  }
+  .pregunta-q {
+    font-family: 'Lora', serif;
+    font-size: 1.15rem;
+    font-style: italic;
+    color: var(--ink);
+    line-height: 1.5;
+    margin-bottom: 0.8rem;
+  }
+  .pregunta-hint {
+    font-size: 0.82rem;
+    color: var(--ink3);
+    line-height: 1.55;
+  }
+  .write-field {
+    width: 100%;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 0.8rem;
+    font-family: 'Lora', serif;
+    font-size: 0.92rem;
+    font-style: italic;
+    color: var(--ink);
+    background: var(--bg);
+    resize: vertical;
+    min-height: 80px;
+    margin-top: 0.8rem;
+    transition: border-color 0.15s;
+  }
+  .write-field:focus { outline: none; border-color: var(--gold); }
+  .write-field::placeholder { color: #c0bdb8; font-style: italic; }
+
+  /* ── MIRROR RESULT ── */
+  .mirror-result-cards { display: none; flex-direction: column; gap: 0; margin: 1.5rem 0; }
+  .mirror-result-cards.visible { display: flex; }
+  .mirror-card {
+    padding: 1.3rem 1.5rem;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    display: none;
+    margin-bottom: 1rem;
+  }
+  .mirror-card.active { display: block; }
+  .mirror-card.m1 { background: var(--gold-bg); border-color: var(--gold-border); }
+  .mirror-card.m2 { background: var(--rust-bg); border-color: var(--rust-border); }
+  .mirror-card.m3 { background: var(--plum-bg); border-color: var(--plum-border); }
+  .mirror-card.m4 { background: var(--sage-bg); border-color: var(--sage-border); }
+  .mirror-card.m5 { background: var(--blue-bg); border-color: var(--blue-border); }
+  .mirror-icon { font-size: 1.4rem; margin-bottom: 0.5rem; }
+  .mirror-name {
+    font-family: 'Lora', serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 0.4rem;
+  }
+  .mirror-what {
+    font-size: 0.85rem;
+    color: var(--ink2);
+    line-height: 1.55;
+    margin-bottom: 0.8rem;
+  }
+  .mirror-action {
+    background: rgba(255,255,255,0.7);
+    border-radius: 5px;
+    padding: 0.7rem 0.9rem;
+    font-size: 0.84rem;
+    color: var(--ink2);
+    line-height: 1.5;
+  }
+  .mirror-action strong { color: var(--ink); display: block; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 0.3rem; font-family: 'Inter', sans-serif; }
+
+  /* ── BRIDGE ── */
+  .bridge-block {
+    background: var(--ink);
+    border-radius: 10px;
+    padding: 2.5rem;
+    margin-top: 3.5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .bridge-block::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(201,168,76,0.15) 0%, transparent 60%);
+  }
+  .bridge-tag {
+    font-size: 0.62rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: rgba(201,168,76,0.6);
+    margin-bottom: 1.2rem;
+    font-family: 'Inter', sans-serif;
+    position: relative;
+  }
+  .bridge-h {
+    font-family: 'Lora', serif;
+    font-size: 1.4rem;
+    font-weight: 400;
+    color: #f0e8d8;
+    line-height: 1.3;
+    margin-bottom: 0.8rem;
+    position: relative;
+  }
+  .bridge-h em { font-style: italic; color: #c9a84c; }
+  .bridge-p {
+    font-size: 0.88rem;
+    color: rgba(240,232,216,0.65);
+    line-height: 1.6;
+    max-width: 440px;
+    margin: 0 auto 1.8rem;
+    position: relative;
+  }
+  .bridge-cta {
+    display: inline-block;
+    background: #c9a84c;
+    color: #1a1810;
+    font-size: 0.82rem;
+    font-weight: 600;
+    padding: 0.75rem 1.8rem;
+    border-radius: 6px;
+    text-decoration: none;
+    font-family: 'Inter', sans-serif;
+    letter-spacing: 0.02em;
+    position: relative;
+    transition: opacity 0.15s;
+  }
+  .bridge-cta:hover { opacity: 0.88; }
+
+  /* ── FOOTER ── */
+  .doc-footer {
+    margin-top: 4rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--line);
+    text-align: center;
+    font-size: 0.75rem;
+    color: var(--ink3);
+    font-style: italic;
+    line-height: 1.6;
+  }
+  .doc-footer strong { color: var(--ink2); font-style: normal; }
+
+  /* ── UTILITY ── */
+  .emoji-icon { font-size: 1.1rem; }
+  .mt1 { margin-top: 0.5rem; }
+  .mt2 { margin-top: 1rem; }
+  .small-note {
+    font-size: 0.78rem;
+    color: var(--ink3);
+    font-style: italic;
+    line-height: 1.5;
+  }
+
+  @media (max-width: 600px) {
+    .cover { padding: 3.5rem 1.5rem 3rem; }
+    .main { padding: 2rem 1.2rem 4rem; }
+    .field-row { grid-template-columns: 1fr; }
+    .result-grid { grid-template-columns: 1fr; }
+    .bridge-block { padding: 2rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="cover">
+  <div class="cover-tag">Código del ALMA™ · Regalo de bienvenida</div>
+  <h1 class="cover-title">
+    Lo que tu negocio lleva<br>
+    diciéndote que tú<br>
+    <em>aún no escuchas</em>
+  </h1>
+  <p class="cover-sub">Un mapa personal para entender por qué lo que haces vale más de lo que cobras — y qué está pasando realmente.</p>
+  <div class="cover-from">Por Nathalia — Código del ALMA™</div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- WELCOME NOTE -->
+  <div class="welcome-note">
+    <p>Si llegaste hasta aquí es porque algo en lo que publico te habló de una manera que pocas cosas lo hacen.</p>
+    <p>Eso no es casualidad. <strong>Tu negocio lleva un tiempo enviándote señales</strong> que el ruido del día a día no deja escuchar. Precios que cambias en el último segundo. Clientes que piden más de lo acordado. Semanas de producción seguidas de semanas de silencio. Meses buenos que no se explican y meses vacíos que tampoco.</p>
+    <p>Este documento no es una guía de estrategia. Es un espejo. Úsalo con honestidad — es el único requisito para que funcione.</p>
+    <div class="welcome-sig">— Nathalia</div>
+  </div>
+
+  <!-- HOW TO USE -->
+  <div class="how-to">
+    <div class="how-to-icon">📋</div>
+    <div class="how-to-text">
+      <strong>Cómo usar este documento:</strong> Hay tres partes. Primero el diagnóstico (marca lo que reconoces). Luego la calculadora (necesitas 3 números reales). Después el espejo (lo que todo eso significa). Puedes completarlo en 15 minutos — o sentarte con él durante una hora. Ambas formas funcionan.
+    </div>
+  </div>
+
+  <!-- ═══ PARTE 1 ═══ -->
+  <div class="section-num">
+    <div class="section-num-badge">1</div>
+    <div class="section-num-title">El diagnóstico — Los 5 Espejos del Negocio</div>
+  </div>
+
+  <h2 class="section-h">¿Cuáles de estas escenas<br><em>te describen?</em></h2>
+  <p class="section-lead">Marca todo lo que reconozcas. No lo que debería estar pasando — lo que realmente pasa. Cuanto más honesta seas, más útil será el resultado al final.</p>
+
+  <div class="espejo-list">
+
+    <div class="espejo espejo-border" onclick="toggleEspejo(this, 'm1')">
+      <div class="espejo-check-area">
+        <div class="check-box">
+          <svg class="check-icon" viewBox="0 0 10 10" fill="none">
+            <path d="M1.5 5l2.5 2.5L8.5 2" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      </div>
+      <div class="espejo-body">
+        <div class="espejo-title">💸 Escribes el precio y lo cambias antes de enviarlo</div>
+        <div class="espejo-scene">Calculas lo que deberías cobrar. Lo escribes. Algo se aprieta. Lo bajas. Mandas el email antes de arrepentirte del precio nuevo. Este ciclo lleva meses.</div>
+        <div class="espejo-reveal">
+          <strong>Lo que tu negocio está reflejando:</strong> El precio que cobras no es el que calculaste — es el que tu creencia sobre tu merecimiento permite. No es un problema de estrategia. Es el Espejo del Precio: tu negocio muestra exactamente cuánto crees que vales, independientemente de lo que saben tus clientes.
+        </div>
+      </div>
+    </div>
+
+    <div class="espejo espejo-border" onclick="toggleEspejo(this, 'm2')">
+      <div class="espejo-check-area">
+        <div class="check-box">
+          <svg class="check-icon" viewBox="0 0 10 10" fill="none">
+            <path d="M1.5 5l2.5 2.5L8.5 2" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      </div>
+      <div class="espejo-body">
+        <div class="espejo-title">🔄 Tus clientes piden más de lo acordado — y tú dices que sí</div>
+        <div class="espejo-scene">"Solo una cosa más." Y otra vez dices que sí. Sabes que no deberías. No sabes cómo decir que no sin perder la relación. O eso crees. Después sientes un resentimiento que no puedes nombrar en voz alta.</div>
+        <div class="espejo-reveal">
+          <strong>Lo que tu negocio está reflejando:</strong> El tipo de clientes que atraes refleja tus límites reales — no los que declaras, los que sostienes. El cliente demandante no apareció por mala suerte. Encontró un espacio que tú dejaste abierto. El Espejo del Límite.
+        </div>
+      </div>
+    </div>
+
+    <div class="espejo espejo-border" onclick="toggleEspejo(this, 'm3')">
+      <div class="espejo-check-area">
+        <div class="check-box">
+          <svg class="check-icon" viewBox="0 0 10 10" fill="none">
+            <path d="M1.5 5l2.5 2.5L8.5 2" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      </div>
+      <div class="espejo-body">
+        <div class="espejo-title">👁 Empiezas a publicar y desapareces semanas después</div>
+        <div class="espejo-scene">El domingo planeas la semana de contenido. El viernes no publicaste nada. Te sientes un fraude. El sábado prometes que la semana que viene será diferente. Llevas meses en este ciclo.</div>
+        <div class="espejo-reveal">
+          <strong>Lo que tu negocio está reflejando:</strong> Tu inconsistencia de contenido no es pereza ni falta de organización. Es protección. Tu sistema nervioso está evitando el riesgo de ser vista — y de lo que podría pasar si lo que dices no gusta. El Espejo de la Visibilidad.
+        </div>
+      </div>
+    </div>
+
+    <div class="espejo espejo-border" onclick="toggleEspejo(this, 'm4')">
+      <div class="espejo-check-area">
+        <div class="check-box">
+          <svg class="check-icon" viewBox="0 0 10 10" fill="none">
+            <path d="M1.5 5l2.5 2.5L8.5 2" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      </div>
+      <div class="espejo-body">
+        <div class="espejo-title">📉 Tus ingresos dependen de variables que no controlas</div>
+        <div class="espejo-scene">Mes bueno, mes terrible. No entiendes por qué. Trabajas igual de duro en ambos. El número de tu cuenta bancaria nunca es predecible — y esa impredictibilidad agota más que el trabajo mismo.</div>
+        <div class="espejo-reveal">
+          <strong>Lo que tu negocio está reflejando:</strong> Tus ingresos reflejan tu estado interno con más precisión que cualquier análisis de mercado. Los meses buenos coinciden con certeza interna. Los meses vacíos, con duda. Tu negocio no puede ser más estable de lo que eres tú. El Espejo de la Coherencia.
+        </div>
+      </div>
+    </div>
+
+    <div class="espejo" onclick="toggleEspejo(this, 'm5')">
+      <div class="espejo-check-area">
+        <div class="check-box">
+          <svg class="check-icon" viewBox="0 0 10 10" fill="none">
+            <path d="M1.5 5l2.5 2.5L8.5 2" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      </div>
+      <div class="espejo-body">
+        <div class="espejo-title">🫶 Das más de lo acordado — y después te agota</div>
+        <div class="espejo-scene">Añades cosas que no estaban en el precio porque quieres que el cliente esté contento. Después te cansas y resientes al cliente que ni siquiera lo pidió. El agotamiento y la culpa aparecen juntos.</div>
+        <div class="espejo-reveal">
+          <strong>Lo que tu negocio está reflejando:</strong> La sobreentrega no es generosidad — es generosidad sin estructura. El deseo de impacto es genuino. Pero sin andamiaje, produce lo contrario de lo que buscas: agotamiento, resentimiento y clientes que no saben qué están comprando exactamente. El Espejo del Propósito.
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- RESULT INDICATOR -->
+  <div class="result-callout" id="result-callout" style="display:none;">
+    <div class="emoji-icon">🪞</div>
+    <div id="result-text">Marcaste <span id="checked-count">0</span> espejos. <span id="result-message"></span></div>
+  </div>
+
+  <!-- ═══ PARTE 2 ═══ -->
+  <div class="section-num">
+    <div class="section-num-badge">2</div>
+    <div class="section-num-title">La calculadora — Tu tarifa de genialidad real</div>
+  </div>
+
+  <h2 class="section-h">El número que<br><em>nunca calculaste</em></h2>
+  <p class="section-lead">No es lo que cobra tu competencia. No es lo que "sientes que puedes pedir". Es el número que corresponde a las horas que realmente trabajas y al objetivo que tienes. La diferencia entre ese número y lo que cobras hoy no es un problema de estrategia.</p>
+
+  <div class="calc-block">
+    <div class="calc-head">Rellena con tus números reales — no los ideales, los de ahora mismo</div>
+    <div class="calc-body">
+
+      <div class="field-row">
+        <div class="field-group">
+          <label class="field-label">¿Cuánto quieres ingresar al mes? (€/$)</label>
+          <span class="field-hint">Tu objetivo real, no el soñado. Un número con el que respires.</span>
+          <input class="field-input" type="number" id="objetivo" placeholder="ej: 4000" min="0">
+        </div>
+        <div class="field-group">
+          <label class="field-label">¿Cuántas horas trabajas en tu negocio por semana?</label>
+          <span class="field-hint">Todas: sesiones, admin, redes, emails. Las reales.</span>
+          <input class="field-input" type="number" id="horas" placeholder="ej: 30" min="1" max="80">
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field-group">
+          <label class="field-label">¿Cuánto cobras actualmente por hora de servicio? (€/$)</label>
+          <span class="field-hint">O tu tarifa de sesión dividida entre su duración.</span>
+          <input class="field-input" type="number" id="tarifaActual" placeholder="ej: 60" min="0">
+        </div>
+        <div class="field-group">
+          <label class="field-label">¿Cuánto llevas pensando en subir el precio sin hacerlo?</label>
+          <span class="field-hint">Solo para que lo veas escrito.</span>
+          <select class="field-input" id="tiempo">
+            <option value="" disabled selected>Selecciona...</option>
+            <option value="1">Menos de 1 mes</option>
+            <option value="3">1 a 3 meses</option>
+            <option value="6">3 a 6 meses</option>
+            <option value="12">6 meses a 1 año</option>
+            <option value="24">Más de un año</option>
+          </select>
+        </div>
+      </div>
+
+      <button class="calc-btn" onclick="calcular()">Calcular mi tarifa real →</button>
+
+      <div class="result-box" id="result-box">
+        <div class="result-grid">
+          <div class="result-metric">
+            <div class="result-metric-label">Cobras ahora</div>
+            <div class="result-metric-val" id="res-actual">—</div>
+          </div>
+          <div class="result-metric">
+            <div class="result-metric-label">Tu tarifa real</div>
+            <div class="result-metric-val highlight" id="res-real">—</div>
+          </div>
+          <div class="result-metric">
+            <div class="result-metric-label">La brecha</div>
+            <div class="result-metric-val gap" id="res-gap">—</div>
+          </div>
+        </div>
+
+        <div class="gap-insight">
+          <strong id="gap-label">La brecha es real.</strong>
+          <span id="gap-text"></span>
+        </div>
+
+        <div class="alma-insight" id="alma-insight"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- PREGUNTA 1 -->
+  <div class="pregunta-block">
+    <div class="pregunta-head">📝 Pregunta para escribir — no tiene respuesta correcta</div>
+    <div class="pregunta-body">
+      <div class="pregunta-q">"Si cobrarás tu tarifa real hoy mismo, ¿qué crees que pasaría? ¿Qué es lo que más temes?"</div>
+      <div class="pregunta-hint">No la respuesta optimista. La que realmente aparece cuando lo piensas sin filtro.</div>
+      <textarea class="write-field" placeholder="Escribe aquí sin censurarte..."></textarea>
+    </div>
+  </div>
+
+  <div class="small-note">Lo que acabas de escribir — eso, exactamente — es el patrón. No la estrategia de precios. El patrón.</div>
+
+  <!-- ═══ PARTE 3 ═══ -->
+  <div class="section-num" style="margin-top: 3rem;">
+    <div class="section-num-badge">3</div>
+    <div class="section-num-title">Tu espejo — Lo que todo esto significa</div>
+  </div>
+
+  <h2 class="section-h">Tu patrón<br><em>dominante</em></h2>
+  <p class="section-lead">Si marcaste más de un espejo en la Parte 1, el que más te incomodó leer es probablemente el principal. Aquí tienes lo que cada uno significa — y un solo paso concreto para esta semana.</p>
+
+  <!-- MIRROR SELECTOR -->
+  <div style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-bottom:1.5rem;">
+    <button onclick="showMirror('m1')" style="padding:0.4rem 0.9rem; border:1px solid var(--line); border-radius:20px; font-size:0.82rem; background:#fff; cursor:pointer; font-family:'Inter',sans-serif; transition:all 0.15s;" onmouseover="this.style.borderColor='#9b7e3a'" onmouseout="this.style.borderColor='var(--line)'">💸 El Precio</button>
+    <button onclick="showMirror('m2')" style="padding:0.4rem 0.9rem; border:1px solid var(--line); border-radius:20px; font-size:0.82rem; background:#fff; cursor:pointer; font-family:'Inter',sans-serif; transition:all 0.15s;" onmouseover="this.style.borderColor='#8b3a2a'" onmouseout="this.style.borderColor='var(--line)'">🔄 El Límite</button>
+    <button onclick="showMirror('m3')" style="padding:0.4rem 0.9rem; border:1px solid var(--line); border-radius:20px; font-size:0.82rem; background:#fff; cursor:pointer; font-family:'Inter',sans-serif; transition:all 0.15s;" onmouseover="this.style.borderColor='#5a3060'" onmouseout="this.style.borderColor='var(--line)'">👁 La Visibilidad</button>
+    <button onclick="showMirror('m4')" style="padding:0.4rem 0.9rem; border:1px solid var(--line); border-radius:20px; font-size:0.82rem; background:#fff; cursor:pointer; font-family:'Inter',sans-serif; transition:all 0.15s;" onmouseover="this.style.borderColor='#3a5c40'" onmouseout="this.style.borderColor='var(--line)'">📉 La Coherencia</button>
+    <button onclick="showMirror('m5')" style="padding:0.4rem 0.9rem; border:1px solid var(--line); border-radius:20px; font-size:0.82rem; background:#fff; cursor:pointer; font-family:'Inter',sans-serif; transition:all 0.15s;" onmouseover="this.style.borderColor='#5a3060'" onmouseout="this.style.borderColor='var(--line)'">🫶 El Propósito</button>
+  </div>
+
+  <div class="mirror-result-cards" id="mirror-cards">
+
+    <div class="mirror-card m1" id="card-m1">
+      <div class="mirror-icon">💸</div>
+      <div class="mirror-name">El Espejo del Precio — Merecimiento</div>
+      <div class="mirror-what">El precio que cobras no es el que calculaste. Es el que tu creencia sobre tu valor permite. Esto no cambia con más estrategia de precios — cambia cuando la relación contigo misma cambia. El sistema nervioso en modo amenaza interpreta "pedir dinero" como "riesgo de rechazo social". Por eso baja el precio: para eliminar ese riesgo antes de recibirlo.</div>
+      <div class="mirror-action">
+        <strong>Tu paso esta semana</strong>
+        Escribe el precio que sabes que corresponde con tu trabajo real. No el que cobras — el que corresponde. Guárdalo en un lugar visible. No lo mandes a nadie todavía. Solo verlo escrito, durante una semana, es parte del trabajo.
+      </div>
+    </div>
+
+    <div class="mirror-card m2" id="card-m2">
+      <div class="mirror-icon">🔄</div>
+      <div class="mirror-name">El Espejo del Límite — Relación</div>
+      <div class="mirror-what">El cliente que pide más de lo acordado no es el problema — es el síntoma. El patrón empieza antes, en el momento donde podías establecer un límite y elegiste no hacerlo. Tu sistema nervioso interpreta el límite como amenaza relacional. Poner el límite se siente como arriesgar la relación. Por eso no lo pones — no porque seas débil, sino porque tu sistema cree que la relación depende de tu disponibilidad total.</div>
+      <div class="mirror-action">
+        <strong>Tu paso esta semana</strong>
+        Identifica una sola cosa que estés dando fuera de lo acordado con un cliente actual. Una. Escribe cómo se vería decir que no o establecer un límite claro en ese punto específico. No tienes que enviarlo todavía — solo escribirlo ya activa algo.
+      </div>
+    </div>
+
+    <div class="mirror-card m3" id="card-m3">
+      <div class="mirror-icon">👁</div>
+      <div class="mirror-name">El Espejo de la Visibilidad — Juicio</div>
+      <div class="mirror-what">La inconsistencia de contenido no es un problema de organización ni de fuerza de voluntad. Es tu sistema nervioso protegiéndote de la visibilidad y de lo que podría pasar si alguien juzga lo que dices. Los días que no publicas, generalmente no es que no hayas tenido tiempo — es que escribiste algo, lo sentiste demasiado expuesto, y lo cerraste sin publicarlo.</div>
+      <div class="mirror-action">
+        <strong>Tu paso esta semana</strong>
+        Busca un post que tengas guardado sin publicar. Si no tienes, escribe uno en 10 minutos sin releerlo. Publícalo exactamente como quedó. Sin editarlo. Sin esperar el momento perfecto. La práctica de publicar imperfecto es la única que mueve este espejo.
+      </div>
+    </div>
+
+    <div class="mirror-card m4" id="card-m4">
+      <div class="mirror-icon">📉</div>
+      <div class="mirror-name">El Espejo de la Coherencia — Estado interno</div>
+      <div class="mirror-what">Tu negocio no puede ser más estable de lo que eres tú. Los ingresos irregulares son el resultado más visible de la inconsistencia interna — ciclos de energía, de certeza, de presencia. Los meses buenos ocurren cuando hay claridad y expansión. Los meses vacíos, cuando hay duda o contracción. El negocio es el espejo más preciso del estado interno que existe.</div>
+      <div class="mirror-action">
+        <strong>Tu paso esta semana</strong>
+        Compara tus tres mejores meses con tus tres peores. ¿Qué estaba pasando contigo internamente en cada uno? No en el mercado — en ti. El patrón va a ser más obvio de lo que esperas.
+      </div>
+    </div>
+
+    <div class="mirror-card m5" id="card-m5">
+      <div class="mirror-icon">🫶</div>
+      <div class="mirror-name">El Espejo del Propósito — Estructura</div>
+      <div class="mirror-what">La sobreentrega viene de un lugar genuino: quieres impacto real. Eso no es el problema. El problema es que el deseo de impacto sin andamiaje produce lo contrario de lo que buscas. Tus clientes no te piden más porque son difíciles — encuentran los espacios que tú dejaste abiertos porque no diseñaste la experiencia con límites claros desde el principio.</div>
+      <div class="mirror-action">
+        <strong>Tu paso esta semana</strong>
+        Escribe exactamente qué incluye tu servicio actual — y qué no incluye. No en tu cabeza: en un documento. Si al escribirlo te das cuenta de que hay cosas que das y que no están ahí, acabas de encontrar el límite que necesitas establecer.
+      </div>
+    </div>
+
+  </div>
+
+  <!-- PREGUNTA 2 -->
+  <div class="pregunta-block mt2">
+    <div class="pregunta-head">📝 La pregunta que cambia el año</div>
+    <div class="pregunta-body">
+      <div class="pregunta-q">"¿Qué más en tu negocio podría estar siendo gobernado por ese mismo patrón — sin que todavía lo hayas visto?"</div>
+      <div class="pregunta-hint">Siéntate un momento con esta pregunta. No necesitas responderla hoy. Pero si algo aparece, escríbelo antes de que se vaya.</div>
+      <textarea class="write-field" placeholder="Lo que aparezca..."></textarea>
+    </div>
+  </div>
+
+  <!-- BRIDGE -->
+  <div class="bridge-block">
+    <div class="bridge-tag">Para ir más lejos</div>
+    <h3 class="bridge-h">Esto fue el primer espejo.<br><em>Hay mucho más que ver.</em></h3>
+    <p class="bridge-p">El ALMA MAP™ es el diagnóstico completo en los tres niveles — material, creencias y propósito. Es gratuito. Y cambia la pregunta de forma que no hay vuelta atrás.</p>
+    <a href="#" class="bridge-cta">Hacer el ALMA MAP™ completo →</a>
+    <div style="margin-top:1.2rem; font-size:0.75rem; color:rgba(240,232,216,0.4); position:relative; font-family:'Inter',sans-serif;">Gratuito · 12 minutos · Sin venta al final</div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="doc-footer">
+    <strong>Código del ALMA™</strong> · Creado por Nathalia · Metamentoria™<br>
+    Este documento es para uso personal. No está permitida su redistribución sin autorización.<br>
+    <em>Regulación primero. Verdad después. Propósito siempre.</em>
+  </div>
+
+</div>
+
+<script>
+  // Track checked mirrors
+  const checked = { m1: false, m2: false, m3: false, m4: false, m5: false };
+  const messages = [
+    '',
+    'Uno es suficiente para empezar. Busca el que más incomodó leer — ese es el principal.',
+    'Dos espejos activos. El que más te incomodó leer en la Parte 3 es tu punto de entrada.',
+    'Tres. Hay trabajo profundo disponible aquí. Elige uno solo para esta semana.',
+    'Cuatro espejos marcados. Eso no es un problema — es claridad. Empieza por el más incómodo.',
+    'Los cinco. Tu negocio ha estado hablándote con mucha consistencia. El ALMA MAP™ te dice por dónde empezar.'
+  ];
+
+  function toggleEspejo(el, mirror) {
+    el.classList.toggle('checked');
+    checked[mirror] = el.classList.contains('checked');
+    updateResult();
+  }
+
+  function updateResult() {
+    const count = Object.values(checked).filter(Boolean).length;
+    const callout = document.getElementById('result-callout');
+    const countEl = document.getElementById('checked-count');
+    const msgEl = document.getElementById('result-message');
+
+    if (count === 0) {
+      callout.style.display = 'none';
+    } else {
+      callout.style.display = 'flex';
+      countEl.textContent = count;
+      msgEl.textContent = messages[count];
+    }
+  }
+
+  function calcular() {
+    const objetivo = parseFloat(document.getElementById('objetivo').value);
+    const horas = parseFloat(document.getElementById('horas').value);
+    const actual = parseFloat(document.getElementById('tarifaActual').value);
+    const tiempo = document.getElementById('tiempo').value;
+
+    if (!objetivo || !horas || !actual) {
+      alert('Necesito los tres primeros números para calcular. Revisa que estén completos.');
+      return;
+    }
+
+    // Real rate = objetivo mensual / (horas semanales * 4.3 * 0.5)
+    // Only 50% of working hours = billable client time
+    const horasMes = horas * 4.3;
+    const horasFaturables = horasMes * 0.5;
+    const tarifaReal = Math.round(objetivo / horasFaturables);
+    const brecha = Math.round(tarifaReal - actual);
+    const pctBrecha = Math.round((brecha / tarifaReal) * 100);
+
+    document.getElementById('res-actual').textContent = actual + '€/h';
+    document.getElementById('res-real').textContent = tarifaReal + '€/h';
+    document.getElementById('res-gap').textContent = brecha > 0 ? '+' + brecha + '€' : brecha + '€';
+
+    let gapLabel = '';
+    let gapText = '';
+    let almaInsight = '';
+
+    if (brecha <= 0) {
+      gapLabel = 'Tu tarifa ya cubre el objetivo.';
+      gapText = ' El trabajo no está en el precio — está en cuántas horas estás destinando a trabajo que no debería costarte tiempo. Revisa qué podrías delegar o sistematizar.';
+      almaInsight = 'Si tu tarifa ya cubre el objetivo y aun así los ingresos son irregulares, el Espejo que más te importa es el de la Coherencia. Lo que ves en la Parte 3.';
+    } else if (pctBrecha < 30) {
+      gapLabel = 'La brecha es pequeña — pero está ahí.';
+      gapText = ' ' + brecha + '€/hora de diferencia entre lo que cobras y lo que necesitas cobrar. Esta distancia se puede cerrar en una decisión, si el sistema nervioso lo permite.';
+      almaInsight = '<strong>Lo que el Código del ALMA™ diría:</strong> Una brecha pequeña suele ser más difícil de mover que una grande. Porque parece casi-suficiente. Y casi-suficiente no produce el cambio que hace que te sientas diferente al cobrar.';
+    } else if (pctBrecha < 60) {
+      gapLabel = 'La brecha es significativa.';
+      gapText = ' Estás cobrando aproximadamente el ' + (100 - pctBrecha) + '% de lo que necesitarías para alcanzar tu objetivo. Esa diferencia no se cierra sola — requiere una decisión. Y una decisión sin trabajo de creencias previo suele revertirse en el siguiente cliente.';
+      almaInsight = '<strong>Lo que el Código del ALMA™ diría:</strong> El precio que cobras es el síntoma. El Espejo del Precio en la Parte 1 te muestra la causa. No puedes mover uno sin tocar el otro.';
+    } else {
+      gapLabel = 'La brecha es grande.';
+      gapText = ' Estás cobrando menos de la mitad de lo que necesitarías para alcanzar tu objetivo con las horas que trabajas. Esto no es un ajuste pequeño — es una recalibración completa de cómo percibes tu valor.';
+      almaInsight = '<strong>Lo que el Código del ALMA™ diría:</strong> Una brecha de este tamaño casi nunca es estrategia. Es identidad. El trabajo de precios empieza en el Nivel 2 — en la creencia sobre el merecimiento — no en una hoja de cálculo.';
+    }
+
+    if (tiempo && parseInt(tiempo) >= 6) {
+      gapText += ' Llevas ' + (parseInt(tiempo) >= 12 ? 'más de un año' : parseInt(tiempo) + ' meses') + ' pensando en subir el precio sin hacerlo. Eso también es un dato.';
+    }
+
+    document.getElementById('gap-label').textContent = gapLabel;
+    document.getElementById('gap-text').textContent = gapText;
+    document.getElementById('alma-insight').innerHTML = almaInsight;
+
+    document.getElementById('result-box').classList.add('visible');
+    setTimeout(() => {
+      document.getElementById('result-box').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }, 100);
+  }
+
+  function showMirror(mirror) {
+    document.getElementById('mirror-cards').classList.add('visible');
+    document.querySelectorAll('.mirror-card').forEach(c => c.classList.remove('active'));
+    document.getElementById('card-' + mirror).classList.add('active');
+    setTimeout(() => {
+      document.getElementById('mirror-cards').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }, 50);
+  }
+</script>
+
+</body>
+</html>
